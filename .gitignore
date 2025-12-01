@@ -1,0 +1,41 @@
+# Environment variables (contains sensitive API keys)
+.env
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Virtual environments
+venv/
+env/
+ENV/
+.venv
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Uploads folder (user-uploaded files)
+uploads/
+*.pdf
+
+# Logs
+*.log
+
+# Hugging Face cache (large model files)
+.cache/
+
+# Distribution / packaging
+dist/
+build/
+*.egg-info/

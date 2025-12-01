@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATS Resume Scanner - Get Your Resume Job-Ready</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Critical CSS for initial render */
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="title">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                    </svg>
+                    ATS Resume Scanner
+                </h1>
+                <p class="subtitle">Get instant, AI-powered feedback on your resume's ATS compatibility</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Upload Section -->
+            <section class="upload-section" id="uploadSection">
+                <div class="upload-card">
+                    <div class="drop-zone" id="dropZone">
+                        <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/>
+                        </svg>
+                        <h2 class="drop-zone-title">Drop your resume here</h2>
+                        <p class="drop-zone-text">or click to browse</p>
+                        <p class="drop-zone-hint">PDF files only, max 16MB</p>
+                        <input type="file" id="fileInput" accept=".pdf" hidden>
+                    </div>
+
+                    <div class="job-description-section">
+                        <label for="jobDescription" class="job-description-label">
+                            <svg class="label-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                            </svg>
+                            Target Job Description (Optional)
+                        </label>
+                        <textarea
+                            id="jobDescription"
+                            placeholder="Paste the job description here to get tailored keyword matching..."
+                            rows="5"
+                        ></textarea>
+                    </div>
+
+                    <button class="analyze-btn" id="analyzeBtn" disabled>
+                        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
+                        </svg>
+                        <span id="btnText">Analyze Resume</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section class="results-section" id="resultsSection" style="display: none;">
+                <div class="results-header">
+                    <h2>Analysis Results</h2>
+                    <button class="new-scan-btn" id="newScanBtn">
+                        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                        </svg>
+                        New Scan
+                    </button>
+                </div>
+
+                <!-- Overall Score -->
+                <div class="score-card">
+                    <div class="score-circle">
+                        <svg class="score-ring" viewBox="0 0 200 200">
+                            <circle class="score-ring-bg" cx="100" cy="100" r="85"/>
+                            <circle class="score-ring-progress" id="scoreRing" cx="100" cy="100" r="85"/>
+                        </svg>
+                        <div class="score-content">
+                            <span class="score-value" id="overallScore">0</span>
+                            <span class="score-label">Overall Score</span>
+                        </div>
+                    </div>
+                    <div class="score-interpretation">
+                        <h3 id="scoreTitle">Excellent!</h3>
+                        <p id="scoreMessage">Your resume is well-optimized for ATS systems.</p>
+                    </div>
+                </div>
+
+                <!-- Detailed Analysis -->
+                <div class="analysis-grid">
+                    <!-- ATS Readability -->
+                    <div class="analysis-card">
+                        <div class="card-header">
+                            <div class="card-title-wrapper">
+                                <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                                </svg>
+                                <h3>ATS Readability</h3>
+                            </div>
+                            <span class="score-badge" id="atsScore">0</span>
+                        </div>
+                        <div class="card-content" id="atsContent">
+                            <p class="loading">Analyzing...</p>
+                        </div>
+                    </div>
+
+                    <!-- Skills Analysis -->
+                    <div class="analysis-card">
+                        <div class="card-header">
+                            <div class="card-title-wrapper">
+                                <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+                                </svg>
+                                <h3>Skills & Keywords</h3>
+                            </div>
+                            <span class="score-badge" id="skillsScore">0</span>
+                        </div>
+                        <div class="card-content" id="skillsContent">
+                            <p class="loading">Analyzing...</p>
+                        </div>
+                    </div>
+
+                    <!-- Quantification -->
+                    <div class="analysis-card">
+                        <div class="card-header">
+                            <div class="card-title-wrapper">
+                                <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"/>
+                                </svg>
+                                <h3>Quantification</h3>
+                            </div>
+                            <span class="score-badge" id="quantScore">0</span>
+                        </div>
+                        <div class="card-content" id="quantContent">
+                            <p class="loading">Analyzing...</p>
+                        </div>
+                    </div>
+
+                    <!-- Language Strength -->
+                    <div class="analysis-card">
+                        <div class="card-header">
+                            <div class="card-title-wrapper">
+                                <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+                                </svg>
+                                <h3>Language Strength</h3>
+                            </div>
+                            <span class="score-badge" id="languageScore">0</span>
+                        </div>
+                        <div class="card-content" id="languageContent">
+                            <p class="loading">Analyzing...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI Insights -->
+                <div class="ai-insights-card" id="aiInsightsCard" style="display: none;">
+                    <h3 class="insights-title">
+                        <svg class="title-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/>
+                        </svg>
+                        Detailed Insights
+                    </h3>
+                    <div id="aiInsightsContent" class="ai-content">
+                        <p class="loading">Analyzing with AI...</p>
+                    </div>
+                </div>
+
+                <!-- Key Takeaways -->
+                <div class="takeaways-card">
+                    <h3 class="takeaways-title">
+                        <svg class="title-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                        Key Takeaways & Action Items
+                    </h3>
+                    <div class="takeaways-content" id="takeawaysContent">
+                        <p class="loading">Compiling recommendations...</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Built for students to improve their job readiness | 70% of resumes are filtered by ATS before human review</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
